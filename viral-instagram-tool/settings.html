@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings — ViralGram</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="user-panel.css" />
+</head>
+
+<body class="panel-body">
+
+  <!-- TOPBAR -->
+  <header class="panel-topbar">
+    <button class="panel-sidebar-toggle" id="panelSidebarToggle">☰</button>
+    <a href="index.html" class="panel-logo">
+      <div class="logo-icon">📊</div>
+      <span class="logo-text">ViralGram</span>
+    </a>
+    <span class="topbar-page-title">/ Settings</span>
+    <div class="topbar-right-actions">
+      <span id="topbarPlanBadge" class="plan-badge free">Free</span>
+      <div class="nav-dropdown-wrap">
+        <button class="nav-dropdown-trigger" id="navDropdownTrigger">
+          <div class="avatar-sm" id="dropdownInitial">U</div>
+          <span class="trigger-name" id="dropdownTriggerName">User</span>
+          <span class="trigger-caret">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" id="navDropdownMenu">
+          <div class="dropdown-user-header">
+            <div class="dropdown-user-name"  id="dropdownUserName">—</div>
+            <div class="dropdown-user-email" id="dropdownUserEmail">—</div>
+          </div>
+          <a href="user-dashboard.html" class="dropdown-item"><span class="item-icon">📊</span> Dashboard</a>
+          <a href="profile.html"        class="dropdown-item"><span class="item-icon">👤</span> My Profile</a>
+          <a href="settings.html"       class="dropdown-item"><span class="item-icon">⚙️</span> Settings</a>
+          <a href="upgrade.html"        class="dropdown-item"><span class="item-icon">⭐</span> Upgrade Plan</a>
+          <div class="dropdown-divider"></div>
+          <a href="dashboard.html"      class="dropdown-item"><span class="item-icon">🔍</span> Search Tool</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item logout" id="dropdownLogout"><span class="item-icon">↩</span> Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="panel-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="panel-sidebar" id="panelSidebar">
+      <div class="sidebar-user-info">
+        <div class="sidebar-avatar" id="sidebarInitial">U</div>
+        <div class="sidebar-name"  id="sidebarName">Loading…</div>
+        <div class="sidebar-email" id="sidebarEmail">—</div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="user-dashboard.html" class="sidebar-nav-item" data-page="user-dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+        <a href="profile.html"        class="sidebar-nav-item" data-page="profile.html"><span class="nav-icon">👤</span> My Profile</a>
+        <a href="settings.html"       class="sidebar-nav-item" data-page="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+        <a href="upgrade.html"        class="sidebar-nav-item" data-page="upgrade.html"><span class="nav-icon">⭐</span> Upgrade Plan</a>
+        <div class="sidebar-divider"></div>
+        <a href="dashboard.html"      class="sidebar-nav-item" data-page="dashboard.html"><span class="nav-icon">🔍</span> Search Tool</a>
+      </nav>
+      <div class="sidebar-upgrade-box" id="sidebarUpgradeBox">
+        <strong>⭐ Go Pro</strong>
+        Unlimited searches + more.<br>
+        <a href="upgrade.html">Upgrade →</a>
+      </div>
+      <div class="sidebar-logout">
+        <button id="panelLogoutBtn">↩ Log Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="panel-content">
+
+      <div class="page-header">
+        <h1>Settings</h1>
+        <p>Manage your account profile, password, and preferences</p>
+      </div>
+
+      <!-- ---- PROFILE SETTINGS ---- -->
+      <div class="panel-card settings-section">
+        <div class="panel-card-header">
+          <h2>👤 Profile Information</h2>
+        </div>
+        <div class="panel-card-body">
+          <form id="profileSettingsForm" class="settings-form">
+            <div class="form-group">
+              <label class="form-label" for="settingsName">Full Name</label>
+              <input type="text" id="settingsName" class="form-input" placeholder="Your full name" required minlength="2" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settingsEmail">Email Address</label>
+              <!-- Email is read-only — changing it would break the user lookup -->
+              <input type="email" id="settingsEmail" class="form-input" readonly title="Email cannot be changed in demo mode" />
+            </div>
+            <div id="profileMsg" class="settings-msg"></div>
+            <button type="submit" class="settings-save-btn">💾 Save Profile</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ---- PASSWORD SETTINGS ---- -->
+      <div class="panel-card settings-section">
+        <div class="panel-card-header">
+          <h2>🔐 Change Password</h2>
+        </div>
+        <div class="panel-card-body">
+          <form id="passwordSettingsForm" class="settings-form">
+            <div class="form-group">
+              <label class="form-label" for="settingsOldPassword">Current Password</label>
+              <div class="form-input-wrap">
+                <input type="password" id="settingsOldPassword" class="form-input has-toggle" placeholder="Enter current password" required />
+                <button type="button" class="toggle-password">&#128065;</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settingsNewPassword">New Password</label>
+              <div class="form-input-wrap">
+                <input type="password" id="settingsNewPassword" class="form-input has-toggle" placeholder="Min. 6 characters" required minlength="6" />
+                <button type="button" class="toggle-password">&#128065;</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="settingsConfirmPassword">Confirm New Password</label>
+              <div class="form-input-wrap">
+                <input type="password" id="settingsConfirmPassword" class="form-input has-toggle" placeholder="Repeat new password" required />
+                <button type="button" class="toggle-password">&#128065;</button>
+              </div>
+            </div>
+            <div id="passwordMsg" class="settings-msg"></div>
+            <button type="submit" class="settings-save-btn">🔒 Update Password</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- ---- NOTIFICATION PREFERENCES (visual) ---- -->
+      <div class="panel-card settings-section">
+        <div class="panel-card-header">
+          <h2>🔔 Notification Preferences</h2>
+        </div>
+        <div class="panel-card-body">
+          <div class="toggle-row">
+            <div class="toggle-row-info">
+              <div class="toggle-title">Email Digest</div>
+              <div class="toggle-desc">Receive a weekly summary of trending hashtags in your searched niches.</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-row-info">
+              <div class="toggle-title">Viral Alerts</div>
+              <div class="toggle-desc">Get notified when a hashtag you follow spikes in popularity.</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <div class="toggle-row-info">
+              <div class="toggle-title">Product Updates</div>
+              <div class="toggle-desc">Be the first to know about new ViralGram features and improvements.</div>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <p style="font-size:0.75rem;color:var(--txt-3);margin-top:12px;">
+            Note: Email delivery is not functional in this demo version.
+          </p>
+        </div>
+      </div>
+
+      <!-- ---- DANGER ZONE ---- -->
+      <div class="danger-zone">
+        <h3>⚠️ Danger Zone</h3>
+        <p>Deleting your account is permanent and cannot be undone. All your search history and saved hashtags will be lost.</p>
+        <button class="danger-btn" id="deleteAccountBtn">Delete My Account</button>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="user-panel.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', initSettingsPage);</script>
+</body>
+</html>

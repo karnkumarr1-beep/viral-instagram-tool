@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Editor — ViralGram</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="editor.css" />
+</head>
+<body class="editor-body">
+
+  <!-- ============================================================
+       EDITOR TOP BAR
+       ============================================================ -->
+  <header class="editor-topbar">
+
+    <div class="editor-topbar-left">
+      <a href="admin-dashboard.html" class="editor-back-link" title="Back to Admin">← Admin</a>
+      <div class="editor-topbar-logo">
+        <span class="editor-logo-icon">🎨</span>
+        <span class="editor-logo-text">Site Editor</span>
+      </div>
+      <span class="editor-save-status" id="editorSaveStatus">● Unsaved</span>
+    </div>
+
+    <div class="editor-topbar-right">
+
+      <!-- Desktop / Mobile preview toggle -->
+      <div class="editor-preview-toggle" id="previewToggle">
+        <button class="preview-toggle-btn active" data-mode="desktop" title="Desktop view">🖥</button>
+        <button class="preview-toggle-btn" data-mode="mobile" title="Mobile view (390px)">📱</button>
+      </div>
+
+      <!-- Import JSON -->
+      <button class="editor-topbar-btn ghost" id="editorImportBtn" title="Import site-config.json">📥 Import</button>
+      <input type="file" id="editorImportInput" accept=".json" style="display:none">
+
+      <!-- Export JSON -->
+      <button class="editor-topbar-btn ghost" id="editorExportBtn" title="Download site-config.json">📤 Export</button>
+
+      <!-- Reset -->
+      <button class="editor-topbar-btn danger" id="editorResetBtn" title="Reset all content to defaults">↺ Reset</button>
+
+      <!-- Save -->
+      <button class="editor-topbar-btn primary" id="editorSaveBtn">💾 Save</button>
+
+      <!-- View live site -->
+      <a href="index.html" target="_blank" class="editor-topbar-btn outline">🔗 View Live</a>
+
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       MAIN EDITOR LAYOUT — sidebar + iframe preview
+       ============================================================ -->
+  <div class="editor-layout">
+
+    <!-- ──────────────────────────────────────────────────────────
+         LEFT SIDEBAR (380px fixed)
+         ────────────────────────────────────────────────────────── -->
+    <aside class="editor-sidebar" id="editorSidebar">
+
+      <!-- Section navigation tabs -->
+      <nav class="ed-section-nav">
+        <button class="ed-nav-btn active" data-section="navbar">📡 Navbar</button>
+        <button class="ed-nav-btn" data-section="hero">🦸 Hero</button>
+        <button class="ed-nav-btn" data-section="features">✨ Features</button>
+        <button class="ed-nav-btn" data-section="pricing">💰 Pricing</button>
+        <button class="ed-nav-btn" data-section="footer">🦶 Footer</button>
+        <button class="ed-nav-btn" data-section="theme">🎨 Theme</button>
+        <button class="ed-nav-btn" data-section="admin">🛡️ Admin</button>
+        <a href="editor-users.html" class="ed-nav-btn ed-nav-link">👥 Users</a>
+      </nav>
+
+      <!-- Sections body (only active section is visible) -->
+      <div class="ed-sections-body">
+
+
+        <!-- ══════════════════════════════════════════════════════
+             SECTION 1 — NAVBAR / HEADER
+             ══════════════════════════════════════════════════════ -->
+        <div class="ed-section active" id="ed-section-navbar">
+          <div class="ed-section-title">Navbar / Header</div>
+
+          <div class="ed-group">
+            <label class="ed-label">Logo Emoji</label>
+            <input type="text" class="ed-input" id="cfg-navbar-logoEmoji" maxlength="4" placeholder="📊">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Logo Text</label>
+            <input type="text" class="ed-input" id="cfg-navbar-logoText" placeholder="ViralGram">
+          </div>
+
+          <div class="ed-group ed-group-row">
+            <label class="ed-label">Sticky Navbar</label>
+            <label class="ed-toggle"><input type="checkbox" id="cfg-navbar-sticky"><span class="ed-toggle-track"></span></label>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">CTA Button Text</label>
+            <input type="text" class="ed-input" id="cfg-navbar-ctaText" placeholder="Get Started Free">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">CTA Button Link</label>
+            <input type="text" class="ed-input" id="cfg-navbar-ctaHref" placeholder="register.html">
+          </div>
+
+          <div class="ed-group">
+            <div class="ed-group-header">
+              <label class="ed-label">Nav Links</label>
+              <button class="ed-add-btn" id="addNavLink">+ Add</button>
+            </div>
+            <div id="navLinksList" class="ed-list"></div>
+          </div>
+        </div>
+
+
+        <!-- ══════════════════════════════════════════════════════
+             SECTION 2 — HERO SECTION
+             ══════════════════════════════════════════════════════ -->
+        <div class="ed-section" id="ed-section-hero">
+          <div class="ed-section-title">Hero Section</div>
+
+          <div class="ed-group">
+            <label class="ed-label">Badge Text</label>
+            <input type="text" class="ed-input" id="cfg-hero-badge">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Main Heading</label>
+            <textarea class="ed-textarea" id="cfg-hero-heading" rows="3" placeholder="Use \n for line break"></textarea>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Gradient Word <span class="ed-hint">(one word highlighted)</span></label>
+            <input type="text" class="ed-input" id="cfg-hero-headingGradientWord" placeholder="Instantly">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Subheading</label>
+            <textarea class="ed-textarea" id="cfg-hero-subheading" rows="4"></textarea>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Primary Button Text</label>
+            <input type="text" class="ed-input" id="cfg-hero-primaryBtnText">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Primary Button Link</label>
+            <input type="text" class="ed-input" id="cfg-hero-primaryBtnHref">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Secondary Button Text</label>
+            <input type="text" class="ed-input" id="cfg-hero-secondaryBtnText">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Secondary Button Link</label>
+            <input type="text" class="ed-input" id="cfg-hero-secondaryBtnHref">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Gradient: From Color</label>
+            <div class="ed-color-row">
+              <input type="color" class="ed-color-swatch" id="cfg-hero-gradFrom">
+              <input type="text" class="ed-input ed-input-hex" id="cfg-hero-gradFrom-text" placeholder="#7c3aed">
+            </div>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Gradient: To Color</label>
+            <div class="ed-color-row">
+              <input type="color" class="ed-color-swatch" id="cfg-hero-gradTo">
+              <input type="text" class="ed-input ed-input-hex" id="cfg-hero-gradTo-text" placeholder="#ec4899">
+            </div>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Hero Stats (3 items)</label>
+            <div id="heroStatsList" class="ed-list"></div>
+          </div>
+        </div>
+
+
+        <!-- ══════════════════════════════════════════════════════
+             SECTION 3 — FEATURES SECTION
+             ══════════════════════════════════════════════════════ -->
+        <div class="ed-section" id="ed-section-features">
+          <div class="ed-section-title">Features Section</div>
+
+          <div class="ed-group">
+            <label class="ed-label">Section Heading</label>
+            <input type="text" class="ed-input" id="cfg-features-heading">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Section Subheading</label>
+            <textarea class="ed-textarea" id="cfg-features-subheading" rows="3"></textarea>
+          </div>
+
+          <div class="ed-group">
+            <div class="ed-group-header">
+              <label class="ed-label">Feature Cards <span class="ed-hint">(drag ⋮⋮ to reorder)</span></label>
+              <button class="ed-add-btn" id="addFeatureCard">+ Add</button>
+            </div>
+            <div id="featureCardsList" class="ed-list"></div>
+          </div>
+        </div>
+
+
+        <!-- ══════════════════════════════════════════════════════
+             SECTION 4 — PRICING / PLANS
+             ══════════════════════════════════════════════════════ -->
+        <div class="ed-section" id="ed-section-pricing">
+          <div class="ed-section-title">Pricing / Plans</div>
+
+          <div class="ed-group">
+            <label class="ed-label">Section Heading</label>
+            <input type="text" class="ed-input" id="cfg-pricing-heading">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Section Subheading</label>
+            <input type="text" class="ed-input" id="cfg-pricing-subheading">
+          </div>
+
+          <div class="ed-group">
+            <div class="ed-group-header">
+              <label class="ed-label">Plans</label>
+              <button class="ed-add-btn" id="addPricingPlan">+ Add Plan</button>
+            </div>
+            <div id="pricingPlansList" class="ed-list"></div>
+          </div>
+        </div>
+
+
+        <!-- ══════════════════════════════════════════════════════
+             SECTION 5 — FOOTER
+             ══════════════════════════════════════════════════════ -->
+        <div class="ed-section" id="ed-section-footer">
+          <div class="ed-section-title">Footer</div>
+
+          <div class="ed-group">
+            <label class="ed-label">Footer Logo Emoji</label>
+            <input type="text" class="ed-input" id="cfg-footer-logoEmoji" maxlength="4">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Footer Logo Text</label>
+            <input type="text" class="ed-input" id="cfg-footer-logoText">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Tagline</label>
+            <textarea class="ed-textarea" id="cfg-footer-tagline" rows="3"></textarea>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Copyright Text</label>
+            <input type="text" class="ed-input" id="cfg-footer-copyright">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Social Media Links</label>
+            <div id="socialLinksList" class="ed-list"></div>
+          </div>
+
+          <div class="ed-group">
+            <div class="ed-group-header">
+              <label class="ed-label">Footer Columns</label>
+              <button class="ed-add-btn" id="addFooterColumn">+ Add Column</button>
+            </div>
+            <div id="footerColumnsList" class="ed-list"></div>
+          </div>
+        </div>
+
+
+        <!-- ══════════════════════════════════════════════════════
+             SECTION 6 — COLORS AND THEME
+             ══════════════════════════════════════════════════════ -->
+        <div class="ed-section" id="ed-section-theme">
+          <div class="ed-section-title">Colors &amp; Theme</div>
+
+          <div class="ed-group">
+            <label class="ed-label">Preset Themes</label>
+            <div class="ed-presets-grid">
+              <button class="ed-preset-btn" data-preset="dark-purple">🟣 Dark Purple</button>
+              <button class="ed-preset-btn" data-preset="dark-blue">🔵 Dark Blue</button>
+              <button class="ed-preset-btn" data-preset="dark-green">🟢 Dark Green</button>
+              <button class="ed-preset-btn" data-preset="light">☀️ Light Mode</button>
+            </div>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Primary Color</label>
+            <div class="ed-color-row">
+              <input type="color" class="ed-color-swatch" id="cfg-theme-primaryColor">
+              <input type="text" class="ed-input ed-input-hex" id="cfg-theme-primaryColor-text">
+            </div>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Accent Color</label>
+            <div class="ed-color-row">
+              <input type="color" class="ed-color-swatch" id="cfg-theme-accentColor">
+              <input type="text" class="ed-input ed-input-hex" id="cfg-theme-accentColor-text">
+            </div>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Background Color</label>
+            <div class="ed-color-row">
+              <input type="color" class="ed-color-swatch" id="cfg-theme-bgColor">
+              <input type="text" class="ed-input ed-input-hex" id="cfg-theme-bgColor-text">
+            </div>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Card Color</label>
+            <div class="ed-color-row">
+              <input type="color" class="ed-color-swatch" id="cfg-theme-cardColor">
+              <input type="text" class="ed-input ed-input-hex" id="cfg-theme-cardColor-text">
+            </div>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Text Color</label>
+            <div class="ed-color-row">
+              <input type="color" class="ed-color-swatch" id="cfg-theme-textColor">
+              <input type="text" class="ed-input ed-input-hex" id="cfg-theme-textColor-text">
+            </div>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Border Color</label>
+            <div class="ed-color-row">
+              <input type="color" class="ed-color-swatch" id="cfg-theme-borderColor">
+              <input type="text" class="ed-input ed-input-hex" id="cfg-theme-borderColor-text">
+            </div>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Button Border Radius — <strong id="cfg-theme-buttonRadius-val">12</strong>px</label>
+            <input type="range" class="ed-slider" id="cfg-theme-buttonRadius" min="0" max="32" step="1">
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Base Font Size — <strong id="cfg-theme-fontSize-val">16</strong>px</label>
+            <input type="range" class="ed-slider" id="cfg-theme-fontSize" min="12" max="20" step="1">
+          </div>
+        </div>
+
+
+        <!-- ══════════════════════════════════════════════════════
+             SECTION 7 — ADMIN PANEL LABELS
+             ══════════════════════════════════════════════════════ -->
+        <div class="ed-section" id="ed-section-admin">
+          <div class="ed-section-title">Admin Panel Labels</div>
+
+          <div class="ed-group">
+            <label class="ed-label">Admin Panel Title</label>
+            <input type="text" class="ed-input" id="cfg-admin-title">
+          </div>
+
+          <div class="ed-subsection-title">Sidebar Nav Labels</div>
+
+          <div class="ed-group">
+            <label class="ed-label">Overview</label>
+            <input type="text" class="ed-input" id="cfg-admin-nav-overview">
+          </div>
+          <div class="ed-group">
+            <label class="ed-label">Users</label>
+            <input type="text" class="ed-input" id="cfg-admin-nav-users">
+          </div>
+          <div class="ed-group">
+            <label class="ed-label">Settings</label>
+            <input type="text" class="ed-input" id="cfg-admin-nav-settings">
+          </div>
+          <div class="ed-group">
+            <label class="ed-label">Search Tool</label>
+            <input type="text" class="ed-input" id="cfg-admin-nav-searchTool">
+          </div>
+
+          <div class="ed-subsection-title">Stats Card Labels</div>
+
+          <div class="ed-group">
+            <label class="ed-label">Total Users</label>
+            <input type="text" class="ed-input" id="cfg-admin-stats-totalUsers">
+          </div>
+          <div class="ed-group">
+            <label class="ed-label">Pro Users</label>
+            <input type="text" class="ed-input" id="cfg-admin-stats-proUsers">
+          </div>
+          <div class="ed-group">
+            <label class="ed-label">Free Users</label>
+            <input type="text" class="ed-input" id="cfg-admin-stats-freeUsers">
+          </div>
+          <div class="ed-group">
+            <label class="ed-label">Active Today</label>
+            <input type="text" class="ed-input" id="cfg-admin-stats-activeToday">
+          </div>
+          <div class="ed-group">
+            <label class="ed-label">Searches Today</label>
+            <input type="text" class="ed-input" id="cfg-admin-stats-searchesToday">
+          </div>
+          <div class="ed-group">
+            <label class="ed-label">Total Searches</label>
+            <input type="text" class="ed-input" id="cfg-admin-stats-totalSearches">
+          </div>
+          <div class="ed-group">
+            <label class="ed-label">Blocked Users</label>
+            <input type="text" class="ed-input" id="cfg-admin-stats-blockedUsers">
+          </div>
+          <div class="ed-group">
+            <label class="ed-label">Maintenance</label>
+            <input type="text" class="ed-input" id="cfg-admin-stats-maintenance">
+          </div>
+
+          <div class="ed-divider"></div>
+
+          <div class="ed-group ed-group-row">
+            <label class="ed-label">Maintenance Mode</label>
+            <label class="ed-toggle"><input type="checkbox" id="cfg-admin-maintenanceMode"><span class="ed-toggle-track"></span></label>
+          </div>
+
+          <div class="ed-group">
+            <label class="ed-label">Maintenance Message</label>
+            <textarea class="ed-textarea" id="cfg-admin-maintenanceMessage" rows="3"></textarea>
+          </div>
+        </div>
+
+      </div><!-- /ed-sections-body -->
+    </aside><!-- /editor-sidebar -->
+
+
+    <!-- ──────────────────────────────────────────────────────────
+         RIGHT — LIVE IFRAME PREVIEW
+         ────────────────────────────────────────────────────────── -->
+    <div class="editor-preview-area" id="editorPreviewArea">
+
+      <!-- Browser chrome bar -->
+      <div class="editor-preview-bar">
+        <div class="preview-bar-dots">
+          <span class="pbd red"></span>
+          <span class="pbd yellow"></span>
+          <span class="pbd green"></span>
+        </div>
+        <span class="preview-bar-url">index.html — Live Preview</span>
+        <button class="preview-bar-reload" id="previewReloadBtn" title="Reload preview">↺</button>
+      </div>
+
+      <!-- Iframe wrapper (becomes narrower in mobile mode) -->
+      <div class="editor-iframe-outer" id="editorIframeOuter">
+        <div class="editor-iframe-wrap" id="editorIframeWrap">
+          <iframe
+            id="editorIframe"
+            src="index.html"
+            title="Site Preview"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation">
+          </iframe>
+        </div>
+      </div>
+
+    </div><!-- /editor-preview-area -->
+
+  </div><!-- /editor-layout -->
+
+
+  <!-- ============================================================
+       TOAST NOTIFICATION
+       ============================================================ -->
+  <div id="editorToast" class="editor-toast"></div>
+
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="editor.js"></script>
+
+</body>
+</html>

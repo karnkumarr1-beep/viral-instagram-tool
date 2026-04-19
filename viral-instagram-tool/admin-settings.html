@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site Settings — ViralGram Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin-panel.css" />
+</head>
+
+<body class="admin-body">
+
+  <!-- TOPBAR -->
+  <header class="admin-topbar">
+    <button class="admin-sidebar-toggle" id="adminSidebarToggle">☰</button>
+    <a href="admin-dashboard.html" class="admin-topbar-logo">
+      <div class="admin-icon">🛡️</div>
+      <span class="logo-text">ViralGram</span>
+    </a>
+    <span class="admin-badge-pill">Admin Panel</span>
+    <div class="admin-topbar-right">
+      <span style="font-size:0.8rem;color:var(--txt-3);">Logged in as <strong style="color:var(--txt-1);">Admin</strong></span>
+      <button class="admin-logout-btn" id="adminLogoutBtn">↩ Logout</button>
+    </div>
+  </header>
+
+  <div class="admin-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-section-title">Navigation</div>
+      <nav class="admin-nav">
+        <a href="admin-dashboard.html" class="admin-nav-item" data-page="admin-dashboard.html"><span class="nav-icon">📊</span> Overview</a>
+        <a href="admin-users.html"     class="admin-nav-item" data-page="admin-users.html"><span class="nav-icon">👥</span> Users</a>
+        <a href="admin-settings.html"  class="admin-nav-item" data-page="admin-settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+      </nav>
+      <div class="admin-sidebar-divider"></div>
+      <div class="admin-sidebar-section-title">Links</div>
+      <nav class="admin-nav">
+        <a href="dashboard.html" class="admin-nav-item"><span class="nav-icon">🔍</span> Search Tool</a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <a href="index.html">← Back to Site</a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-content">
+
+      <div class="admin-page-header">
+        <div>
+          <h1>Site Settings</h1>
+          <p>Configure API keys, plan limits, and site-wide behaviour</p>
+        </div>
+      </div>
+
+      <div class="admin-settings-grid">
+
+        <!-- ---- API Configuration ---- -->
+        <div class="admin-settings-card">
+          <div class="admin-settings-card-header">
+            <span class="card-icon">🔑</span>
+            <h2>API Configuration</h2>
+          </div>
+          <div class="admin-settings-card-body">
+            <form id="apiSettingsForm">
+              <div class="admin-input-group">
+                <label class="admin-input-label" for="settingsApiKey">RapidAPI Key</label>
+                <input
+                  type="text"
+                  id="settingsApiKey"
+                  class="admin-input"
+                  placeholder="YOUR_RAPIDAPI_KEY_HERE"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <span class="admin-input-note">
+                  Get a free key at rapidapi.com → search "Instagram Scraper API".
+                  Set <code>DEMO_MODE: false</code> in config.js after adding the key.
+                </span>
+              </div>
+              <div id="apiKeyStatus" class="api-key-status" style="display:none;"></div>
+              <div id="apiMsg" class="admin-settings-msg"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" class="admin-save-btn">💾 Save API Key</button>
+                <button type="button" class="admin-save-btn" id="testApiBtn"
+                        style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:#6ee7b7;">
+                  🔌 Test API Key
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- ---- Plan Limits ---- -->
+        <div class="admin-settings-card">
+          <div class="admin-settings-card-header">
+            <span class="card-icon">📊</span>
+            <h2>Plan Limits</h2>
+          </div>
+          <div class="admin-settings-card-body">
+            <form id="limitsForm">
+              <div class="admin-input-group">
+                <label class="admin-input-label" for="settingsFreeLimit">Free Plan — Daily Search Limit</label>
+                <input
+                  type="number"
+                  id="settingsFreeLimit"
+                  class="admin-input"
+                  min="1"
+                  max="100"
+                  placeholder="5"
+                />
+                <span class="admin-input-note">How many searches a Free user can do per day.</span>
+              </div>
+              <div class="admin-input-group">
+                <label class="admin-input-label" for="settingsProLimit">Pro Plan — Daily Search Limit</label>
+                <input
+                  type="number"
+                  id="settingsProLimit"
+                  class="admin-input"
+                  min="1"
+                  max="9999"
+                  placeholder="999"
+                />
+                <span class="admin-input-note">Set to 999 for effectively unlimited searches.</span>
+              </div>
+              <div id="limitsMsg" class="admin-settings-msg"></div>
+              <button type="submit" class="admin-save-btn">💾 Save Limits</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ---- Maintenance Mode ---- -->
+        <div class="admin-settings-card">
+          <div class="admin-settings-card-header">
+            <span class="card-icon">🔧</span>
+            <h2>Maintenance Mode</h2>
+          </div>
+          <div class="admin-settings-card-body">
+            <div class="maintenance-toggle-row">
+              <div class="toggle-info">
+                <h3>Enable Maintenance Mode</h3>
+                <p>When ON, a maintenance notice will be shown to regular users attempting to use the search tool.</p>
+              </div>
+              <label class="toggle-switch" style="flex-shrink:0;">
+                <input type="checkbox" id="maintenanceToggle" />
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+            <p style="font-size:0.75rem;color:var(--txt-3);margin-top:8px;">
+              Note: Admin login is always accessible regardless of maintenance mode.
+            </p>
+          </div>
+        </div>
+
+        <!-- ---- Data Management ---- -->
+        <div class="admin-settings-card">
+          <div class="admin-settings-card-header">
+            <span class="card-icon">📁</span>
+            <h2>Data Management</h2>
+          </div>
+          <div class="admin-settings-card-body">
+            <p style="font-size:0.85rem;color:var(--txt-2);line-height:1.5;margin-bottom:4px;">
+              Export all user data or reset to demo seed data.
+              These actions affect <code>localStorage</code> only.
+            </p>
+            <button class="admin-save-btn" id="exportUsersBtn" style="margin-bottom:10px;">
+              📥 Export Users (JSON)
+            </button>
+            <button class="admin-save-btn" id="resetUsersBtn" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;box-shadow:none;">
+              ↺ Reset to Demo Users
+            </button>
+          </div>
+        </div>
+
+        <!-- ---- Danger Zone (full width) ---- -->
+        <div class="admin-danger-zone">
+          <h2>⚠️ Danger Zone</h2>
+          <div class="admin-danger-actions">
+            <button class="admin-danger-btn" id="resetSettingsBtn">Reset All Site Settings</button>
+            <button class="admin-danger-btn" onclick="if(confirm('Clear ALL localStorage data? This logs out all sessions.')) { localStorage.clear(); window.location.href='admin-login.html'; }">
+              Clear All localStorage
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="admin-panel.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', initAdminSettings);</script>
+</body>
+</html>

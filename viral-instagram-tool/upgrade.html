@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upgrade Plan — ViralGram</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="user-panel.css" />
+</head>
+
+<body class="panel-body">
+
+  <!-- TOPBAR -->
+  <header class="panel-topbar">
+    <button class="panel-sidebar-toggle" id="panelSidebarToggle">☰</button>
+    <a href="index.html" class="panel-logo">
+      <div class="logo-icon">📊</div>
+      <span class="logo-text">ViralGram</span>
+    </a>
+    <span class="topbar-page-title">/ Upgrade Plan</span>
+    <div class="topbar-right-actions">
+      <span id="topbarPlanBadge" class="plan-badge free">Free</span>
+      <div class="nav-dropdown-wrap">
+        <button class="nav-dropdown-trigger" id="navDropdownTrigger">
+          <div class="avatar-sm" id="dropdownInitial">U</div>
+          <span class="trigger-name" id="dropdownTriggerName">User</span>
+          <span class="trigger-caret">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" id="navDropdownMenu">
+          <div class="dropdown-user-header">
+            <div class="dropdown-user-name"  id="dropdownUserName">—</div>
+            <div class="dropdown-user-email" id="dropdownUserEmail">—</div>
+          </div>
+          <a href="user-dashboard.html" class="dropdown-item"><span class="item-icon">📊</span> Dashboard</a>
+          <a href="profile.html"        class="dropdown-item"><span class="item-icon">👤</span> My Profile</a>
+          <a href="settings.html"       class="dropdown-item"><span class="item-icon">⚙️</span> Settings</a>
+          <a href="upgrade.html"        class="dropdown-item"><span class="item-icon">⭐</span> Upgrade Plan</a>
+          <div class="dropdown-divider"></div>
+          <a href="dashboard.html"      class="dropdown-item"><span class="item-icon">🔍</span> Search Tool</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item logout" id="dropdownLogout"><span class="item-icon">↩</span> Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="panel-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="panel-sidebar" id="panelSidebar">
+      <div class="sidebar-user-info">
+        <div class="sidebar-avatar" id="sidebarInitial">U</div>
+        <div class="sidebar-name"  id="sidebarName">Loading…</div>
+        <div class="sidebar-email" id="sidebarEmail">—</div>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="user-dashboard.html" class="sidebar-nav-item" data-page="user-dashboard.html"><span class="nav-icon">📊</span> Dashboard</a>
+        <a href="profile.html"        class="sidebar-nav-item" data-page="profile.html"><span class="nav-icon">👤</span> My Profile</a>
+        <a href="settings.html"       class="sidebar-nav-item" data-page="settings.html"><span class="nav-icon">⚙️</span> Settings</a>
+        <a href="upgrade.html"        class="sidebar-nav-item" data-page="upgrade.html"><span class="nav-icon">⭐</span> Upgrade Plan</a>
+        <div class="sidebar-divider"></div>
+        <a href="dashboard.html"      class="sidebar-nav-item" data-page="dashboard.html"><span class="nav-icon">🔍</span> Search Tool</a>
+      </nav>
+      <div class="sidebar-upgrade-box" id="sidebarUpgradeBox">
+        <strong>⭐ Go Pro</strong>
+        Unlimited searches + more.<br>
+        <a href="upgrade.html">Upgrade →</a>
+      </div>
+      <div class="sidebar-logout">
+        <button id="panelLogoutBtn">↩ Log Out</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="panel-content">
+
+      <div class="page-header">
+        <h1>Upgrade Your Plan</h1>
+        <p>Unlock unlimited searches and premium features</p>
+      </div>
+
+      <!-- Current plan -->
+      <div class="upgrade-current-plan">
+        <div class="upgrade-plan-icon">📋</div>
+        <div>
+          <div class="upgrade-plan-name" id="currentPlanName">Free Plan</div>
+          <div class="upgrade-plan-desc" id="currentPlanDesc">5 searches per day</div>
+        </div>
+      </div>
+
+      <!-- Feature comparison table -->
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <h2>Plan Comparison</h2>
+        </div>
+        <div class="panel-card-body" style="padding:0;">
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>Free</th>
+                <th>⭐ Pro — $12/mo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Daily search limit</td>
+                <td>5 searches</td>
+                <td class="check-yes">Unlimited</td>
+              </tr>
+              <tr>
+                <td>Results per search</td>
+                <td>12 posts</td>
+                <td class="check-yes">50 posts</td>
+              </tr>
+              <tr>
+                <td>Viral Score ranking</td>
+                <td class="check-yes">✓</td>
+                <td class="check-yes">✓</td>
+              </tr>
+              <tr>
+                <td>Hashtag suggestions</td>
+                <td class="check-yes">✓ Basic (10 tags)</td>
+                <td class="check-yes">✓ Advanced (20 tags)</td>
+              </tr>
+              <tr>
+                <td>Filters (Liked, Viewed, etc.)</td>
+                <td class="check-yes">✓</td>
+                <td class="check-yes">✓</td>
+              </tr>
+              <tr>
+                <td>Search history</td>
+                <td>Last 20</td>
+                <td class="check-yes">Unlimited</td>
+              </tr>
+              <tr>
+                <td>Saved hashtags</td>
+                <td>Up to 50</td>
+                <td class="check-yes">Unlimited</td>
+              </tr>
+              <tr>
+                <td>Export results (CSV)</td>
+                <td class="check-no">✕</td>
+                <td class="check-yes">✓ Coming soon</td>
+              </tr>
+              <tr>
+                <td>Trending alerts</td>
+                <td class="check-no">✕</td>
+                <td class="check-yes">✓ Coming soon</td>
+              </tr>
+              <tr>
+                <td>Priority support</td>
+                <td class="check-no">✕</td>
+                <td class="check-yes">✓ Email support</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Razorpay payment CTA -->
+      <div class="payment-cta-card" id="upgradePaymentCard">
+        <h3>Upgrade to Pro for $12/month</h3>
+        <p>Cancel anytime. Instant activation. No hidden fees.</p>
+        <button class="razorpay-btn" id="razorpayBtn">
+          💳 Pay with Razorpay — $12/mo
+        </button>
+        <p class="razorpay-note">
+          🔒 Secure payment via Razorpay · SSL encrypted · Cancel anytime<br>
+          <em>This is a placeholder button. Integrate your Razorpay key in app.js to enable real payments.</em>
+        </p>
+      </div>
+
+      <!-- FAQ -->
+      <div class="panel-card" style="margin-top:20px;">
+        <div class="panel-card-header"><h2>Frequently Asked Questions</h2></div>
+        <div class="panel-card-body" style="display:flex;flex-direction:column;gap:14px;">
+          <details style="cursor:pointer;">
+            <summary style="font-weight:600;font-size:0.9rem;padding:4px 0;">Can I cancel my Pro subscription anytime?</summary>
+            <p style="color:var(--txt-2);font-size:0.85rem;margin-top:8px;line-height:1.6;">
+              Yes, you can cancel at any time from your account settings. Your Pro access will remain active until the end of the billing period.
+            </p>
+          </details>
+          <details style="cursor:pointer;">
+            <summary style="font-weight:600;font-size:0.9rem;padding:4px 0;">What payment methods are supported?</summary>
+            <p style="color:var(--txt-2);font-size:0.85rem;margin-top:8px;line-height:1.6;">
+              Razorpay supports credit/debit cards, UPI, net banking, and wallets like Paytm — covering all major Indian and international payment methods.
+            </p>
+          </details>
+          <details style="cursor:pointer;">
+            <summary style="font-weight:600;font-size:0.9rem;padding:4px 0;">Is there a free trial for Pro?</summary>
+            <p style="color:var(--txt-2);font-size:0.85rem;margin-top:8px;line-height:1.6;">
+              The Free plan itself is effectively a trial — you can test the core functionality with 5 searches/day before upgrading.
+            </p>
+          </details>
+          <details style="cursor:pointer;">
+            <summary style="font-weight:600;font-size:0.9rem;padding:4px 0;">Does Pro use real Instagram data?</summary>
+            <p style="color:var(--txt-2);font-size:0.85rem;margin-top:8px;line-height:1.6;">
+              Yes — connect your RapidAPI key in <code>config.js</code> and set <code>DEMO_MODE: false</code> to switch from mock data to live Instagram results.
+            </p>
+          </details>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="user-panel.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', initUpgradePage);</script>
+</body>
+</html>

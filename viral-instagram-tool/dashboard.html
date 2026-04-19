@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — ViralGram</title>
+  <meta name="robots" content="noindex" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Styles: global tokens first, then dashboard-specific -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="dashboard.css" />
+  <link rel="stylesheet" href="user-panel.css" />
+</head>
+
+<body class="dashboard-body">
+
+  <!-- ============================================================
+       TOP BAR
+       ============================================================ -->
+  <header class="dash-topbar">
+
+    <!-- Mobile sidebar toggle -->
+    <button id="sidebarToggle" aria-label="Toggle search history">☰</button>
+
+    <!-- Logo -->
+    <a href="index.html" class="topbar-logo">
+      <div class="logo-icon">📊</div>
+      <span class="logo-text">ViralGram</span>
+    </a>
+
+    <!-- Search Form (centre of topbar) -->
+    <div class="topbar-search">
+      <form id="searchForm" role="search" autocomplete="off">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search keyword or #hashtag…"
+          aria-label="Search Instagram keyword or hashtag"
+          maxlength="100"
+          spellcheck="false"
+        />
+        <button type="submit" class="search-submit-btn" aria-label="Search">
+          <span>🔍</span> Search
+        </button>
+      </form>
+      <!-- Inline hint that appears as user types -->
+      <div id="searchHint" role="status" aria-live="polite"></div>
+    </div>
+
+    <!-- Right cluster: quota badge + profile dropdown + logout -->
+    <div class="topbar-right">
+
+      <!-- Remaining-searches quota badge -->
+      <div id="searchQuota" class="quota-badge" aria-live="polite">
+        5/5 searches left
+      </div>
+
+      <!-- Profile dropdown -->
+      <div class="nav-dropdown-wrap">
+        <button class="nav-dropdown-trigger" id="navDropdownTrigger" title="Account menu">
+          <div class="avatar-sm" id="userInitial">U</div>
+          <div class="user-info-mini" style="display:flex;flex-direction:column;line-height:1.2;">
+            <span class="trigger-name" id="userName" style="font-size:0.82rem;font-weight:600;">User</span>
+            <span style="font-size:0.68rem;color:var(--txt-3);" id="userPlanLabel">Free Plan</span>
+          </div>
+          <span class="trigger-caret">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" id="navDropdownMenu">
+          <div class="dropdown-user-header">
+            <div class="dropdown-user-name"  id="dropdownUserName">—</div>
+            <div class="dropdown-user-email" id="dropdownUserEmail">—</div>
+          </div>
+          <a href="user-dashboard.html" class="dropdown-item"><span class="item-icon">📊</span> My Dashboard</a>
+          <a href="profile.html"        class="dropdown-item"><span class="item-icon">👤</span> My Profile</a>
+          <a href="settings.html"       class="dropdown-item"><span class="item-icon">⚙️</span> Settings</a>
+          <a href="upgrade.html"        class="dropdown-item"><span class="item-icon">⭐</span> Upgrade Plan</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item logout" id="logoutBtn"><span class="item-icon">↩</span> Logout</button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ============================================================
+       MAIN DASHBOARD LAYOUT
+       Three columns: left sidebar | main content | right sidebar
+       ============================================================ -->
+  <div class="dashboard-main">
+
+    <!-- ======================================================
+         LEFT SIDEBAR — Search History
+         ====================================================== -->
+    <aside class="left-sidebar" id="leftSidebar" aria-label="Search history">
+
+      <div class="sidebar-header">
+        <h3>Recent Searches</h3>
+        <button id="clearHistoryBtn" title="Clear all history">Clear</button>
+      </div>
+
+      <ul id="historyList" aria-label="Search history list">
+        <!-- Populated by app.js → renderSearchHistory() -->
+        <li class="history-empty">No searches yet</li>
+      </ul>
+
+      <!-- Upgrade nudge (shown to free users) -->
+      <div class="sidebar-upgrade" id="sidebarUpgrade">
+        <strong>⭐ Go Premium</strong>
+        Unlimited searches + export.<br>
+        <a href="index.html#pricing">Upgrade for $12/mo →</a>
+      </div>
+
+    </aside>
+
+
+    <!-- ======================================================
+         MAIN CONTENT AREA
+         ====================================================== -->
+    <main class="main-content" id="mainContent">
+
+      <!-- Upgrade / quota-exhausted banner (hidden by default) -->
+      <div id="upgradeBanner" role="alert">
+        <p>
+          <strong>Daily limit reached.</strong>
+          You've used all 5 free searches for today.
+          Upgrade to Pro for unlimited access.
+        </p>
+        <button id="upgradeBtn">⭐ Upgrade to Pro</button>
+        <button id="closeBanner" aria-label="Dismiss">✕</button>
+      </div>
+
+      <!-- Filter / Sort Tabs -->
+      <div class="filter-bar" role="toolbar" aria-label="Sort results">
+        <span class="filter-label">Sort by:</span>
+        <button class="filter-btn active" data-filter="viral">🔥 Viral Score</button>
+        <button class="filter-btn" data-filter="liked">❤️ Most Liked</button>
+        <button class="filter-btn" data-filter="commented">💬 Most Commented</button>
+        <button class="filter-btn" data-filter="viewed">👁 Most Viewed</button>
+        <button class="filter-btn" data-filter="recent">🕐 Most Recent</button>
+      </div>
+
+      <!-- ---- WELCOME STATE (shown before first search) ---- -->
+      <div id="welcomeState" aria-live="polite">
+        <div class="state-icon">🔍</div>
+        <h2 class="state-title">Search for Viral Content</h2>
+        <p class="state-desc">
+          Type a keyword or hashtag in the search bar above to discover
+          the most engaging Instagram posts right now.
+        </p>
+        <div class="state-tips">
+          <!-- Clicking a tip pre-fills the search and runs it -->
+          <span class="state-tip" onclick="fillSearch('#travel')">     #travel</span>
+          <span class="state-tip" onclick="fillSearch('#fitness')">    #fitness</span>
+          <span class="state-tip" onclick="fillSearch('#food')">       #food</span>
+          <span class="state-tip" onclick="fillSearch('#photography')"> #photography</span>
+          <span class="state-tip" onclick="fillSearch('nature')">      nature</span>
+          <span class="state-tip" onclick="fillSearch('business')">    business</span>
+        </div>
+      </div>
+
+      <!-- ---- RESULTS SECTION (shown after a successful search) ---- -->
+      <section id="resultsSection" class="results-section" aria-live="polite">
+
+        <div class="results-meta">
+          <span id="resultCount">0 results</span>
+        </div>
+
+        <!-- Post cards grid — populated by app.js → renderPostCards() -->
+        <div id="resultsGrid" role="list" aria-label="Search results"></div>
+
+      </section>
+
+      <!-- ---- EMPTY STATE (shown when search returns 0 results) ---- -->
+      <div id="emptyState" aria-live="polite" style="display:none">
+        <div class="state-icon">🕵️</div>
+        <h2 class="state-title">No Results Found</h2>
+        <p class="state-desc">
+          We couldn't find any posts for <strong id="emptyKeyword"></strong>.
+          Try a different keyword or a broader hashtag.
+        </p>
+        <div class="state-tips">
+          <span class="state-tip" onclick="fillSearch('#trending')">  #trending</span>
+          <span class="state-tip" onclick="fillSearch('#viral')">     #viral</span>
+          <span class="state-tip" onclick="fillSearch('#instagood')"> #instagood</span>
+        </div>
+      </div>
+
+    </main>
+
+
+    <!-- ======================================================
+         RIGHT SIDEBAR — Hashtag Suggestions
+         ====================================================== -->
+    <aside class="right-sidebar" aria-label="Hashtag suggestions">
+
+      <!-- Placeholder shown before first search -->
+      <div class="suggestions-placeholder" id="suggestionsPlaceholder">
+        <span>🏷️</span>
+        <p>Hashtag suggestions will appear here after your first search.</p>
+      </div>
+
+      <!-- Suggestions panel (shown after a search) -->
+      <div id="suggestionsPanel">
+        <div class="suggestions-header">
+          <h3>Related Hashtags</h3>
+        </div>
+        <!-- Populated by app.js → renderHashtagSuggestions() -->
+        <div id="suggestionsList"></div>
+      </div>
+
+    </aside>
+
+  </div><!-- /dashboard-main -->
+
+
+  <!-- ============================================================
+       SCRIPTS
+       Load order: config → api → auth → app
+       ============================================================ -->
+  <script src="config.js"></script>
+  <script src="api.js"></script>
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+  <script src="user-panel.js"></script>
+  <script>
+    /* Wire the topbar profile dropdown after app.js initialises */
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = getCurrentUser();
+      if (!user) return;
+
+      // Populate dropdown header
+      const dn = document.getElementById('dropdownUserName');
+      const de = document.getElementById('dropdownUserEmail');
+      if (dn) dn.textContent = user.name;
+      if (de) de.textContent = user.email;
+
+      const trigger = document.getElementById('navDropdownTrigger');
+      const menu    = document.getElementById('navDropdownMenu');
+      if (!trigger || !menu) return;
+
+      trigger.addEventListener('click', e => {
+        e.stopPropagation();
+        const open = menu.classList.toggle('open');
+        trigger.classList.toggle('open', open);
+      });
+      document.addEventListener('click', () => {
+        menu.classList.remove('open');
+        trigger.classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>

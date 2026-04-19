@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ViralGram — Find Viral Instagram Content Instantly</title>
+  <meta name="description" content="Discover viral Instagram hashtags and posts with real engagement data. Find trending content, track viral scores, and supercharge your Instagram strategy." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="user-panel.css" />
+
+  <style>
+    /* Landing-page-only tweaks that don't belong in the shared stylesheet */
+    body { padding-top: 0; }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       DEMO NOTICE — Remove once connected to real API
+       ============================================================ -->
+  <div class="demo-notice">
+    ⚡ Currently running in <strong>Demo Mode</strong> with sample data.
+    <a href="config.js">Add your RapidAPI key</a> to use live Instagram data.
+  </div>
+
+  <!-- ============================================================
+       NAVIGATION
+       ============================================================ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="logo">
+        <div class="logo-icon">📊</div>
+        <span class="logo-text">ViralGram</span>
+      </a>
+
+      <!-- Nav links (hidden on mobile) -->
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+      </ul>
+
+      <!-- CTA buttons (shown to logged-out visitors) -->
+      <div class="nav-cta" id="navCta">
+        <a href="login.html" class="btn btn-outline btn-sm">Log in</a>
+        <a href="register.html" class="btn btn-primary btn-sm">Get Started Free</a>
+      </div>
+
+      <!-- Profile dropdown (shown to logged-in users — injected by JS below) -->
+      <div class="nav-dropdown-wrap" id="navProfileDropdown" style="display:none;">
+        <button class="nav-dropdown-trigger" id="navDropdownTrigger">
+          <div class="avatar-sm" id="dropdownInitial">U</div>
+          <span class="trigger-name" id="dropdownTriggerName">User</span>
+          <span class="trigger-caret">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" id="navDropdownMenu">
+          <div class="dropdown-user-header">
+            <div class="dropdown-user-name"  id="dropdownUserName">—</div>
+            <div class="dropdown-user-email" id="dropdownUserEmail">—</div>
+          </div>
+          <a href="user-dashboard.html" class="dropdown-item"><span class="item-icon">📊</span> My Dashboard</a>
+          <a href="profile.html"        class="dropdown-item"><span class="item-icon">👤</span> My Profile</a>
+          <a href="settings.html"       class="dropdown-item"><span class="item-icon">⚙️</span> Settings</a>
+          <a href="upgrade.html"        class="dropdown-item"><span class="item-icon">⭐</span> Upgrade Plan</a>
+          <div class="dropdown-divider"></div>
+          <a href="dashboard.html"      class="dropdown-item"><span class="item-icon">🔍</span> Search Tool</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item logout" id="dropdownLogout"><span class="item-icon">↩</span> Logout</button>
+        </div>
+      </div>
+
+      <!-- Hamburger (mobile only) -->
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+
+  <!-- ============================================================
+       HERO SECTION
+       ============================================================ -->
+  <section class="hero">
+    <!-- Animated gradient background orbs -->
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Left: headline + CTA -->
+        <div class="hero-left">
+          <div class="hero-badge">
+            <span class="hero-badge-dot"></span>
+            Now with AI-powered Viral Scoring
+          </div>
+
+          <h1 class="hero-title">
+            Find Viral Instagram<br>
+            Content <span class="gradient-text">Instantly</span>
+          </h1>
+
+          <p class="hero-sub">
+            Search any keyword or hashtag and instantly see the top-performing
+            Instagram posts ranked by viral score, engagement, and reach.
+            Stop guessing — start trending.
+          </p>
+
+          <div class="hero-cta">
+            <a href="register.html" class="btn btn-primary btn-lg">
+              🚀 Start for Free
+            </a>
+            <a href="#how-it-works" class="btn btn-outline btn-lg">
+              See How It Works
+            </a>
+          </div>
+
+          <!-- Social proof stats -->
+          <div class="hero-stats">
+            <div>
+              <span class="hero-stat-num">2M+</span>
+              <span class="hero-stat-lbl">Posts Analysed</span>
+            </div>
+            <div>
+              <span class="hero-stat-num">50K+</span>
+              <span class="hero-stat-lbl">Happy Users</span>
+            </div>
+            <div>
+              <span class="hero-stat-num">98%</span>
+              <span class="hero-stat-lbl">Accuracy Rate</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: floating dashboard preview card -->
+        <div class="hero-visual">
+          <div class="hero-card">
+            <!-- Mock search bar -->
+            <div class="hero-card-top">
+              <div class="hero-search-bar">#fitness motivation</div>
+              <button class="hero-search-btn">Search ↗</button>
+            </div>
+
+            <!-- Mock result rows -->
+            <div class="hero-results">
+              <div class="hero-result-card">
+                <img class="hero-result-thumb"
+                     src="https://picsum.photos/seed/hero1/44/44" alt="">
+                <div class="hero-result-info">
+                  <div class="hero-result-name">@daily_fitness_pro</div>
+                  <div class="hero-result-meta">❤️ 84.2K · 💬 1.3K · 👁 420K</div>
+                </div>
+                <div class="hero-result-score score-high">9.4</div>
+              </div>
+
+              <div class="hero-result-card">
+                <img class="hero-result-thumb"
+                     src="https://picsum.photos/seed/hero2/44/44" alt="">
+                <div class="hero-result-info">
+                  <div class="hero-result-name">@gym_lifestyle_ig</div>
+                  <div class="hero-result-meta">❤️ 61.7K · 💬 894 · 👁 310K</div>
+                </div>
+                <div class="hero-result-score score-high">8.7</div>
+              </div>
+
+              <div class="hero-result-card">
+                <img class="hero-result-thumb"
+                     src="https://picsum.photos/seed/hero3/44/44" alt="">
+                <div class="hero-result-info">
+                  <div class="hero-result-name">@motivated_athlete</div>
+                  <div class="hero-result-meta">❤️ 47.1K · 💬 612 · 👁 235K</div>
+                </div>
+                <div class="hero-result-score score-mid">7.2</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /hero-inner -->
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FEATURES SECTION
+       ============================================================ -->
+  <section class="features" id="features">
+    <div class="container">
+      <p class="section-label">Features</p>
+      <h2 class="section-title">Everything You Need to Go Viral</h2>
+      <p class="section-sub">
+        All the data and insights a content creator, marketer, or brand needs —
+        in one simple tool.
+      </p>
+
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-icon">🔍</div>
+          <h3 class="feature-title">Keyword & Hashtag Search</h3>
+          <p class="feature-desc">
+            Type any keyword or hashtag to instantly surface the most viral
+            Instagram posts matching your niche.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🔥</div>
+          <h3 class="feature-title">Viral Score (out of 10)</h3>
+          <p class="feature-desc">
+            Every post gets a Viral Score calculated from likes, comments,
+            views, and engagement rate — so you can spot hits instantly.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3 class="feature-title">Full Engagement Metrics</h3>
+          <p class="feature-desc">
+            See likes, comments, and view counts at a glance on every card.
+            Sort by any metric with a single click.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🏷️</div>
+          <h3 class="feature-title">Hashtag Suggestions</h3>
+          <p class="feature-desc">
+            Get 10 related hashtags for every search, with reach estimates
+            and competition difficulty ratings (Easy / Medium / Hard).
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3 class="feature-title">Smart Filters & Sorting</h3>
+          <p class="feature-desc">
+            Sort results by Viral Score, Most Liked, Most Commented,
+            Most Viewed, or Most Recent — in one click.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">📜</div>
+          <h3 class="feature-title">Search History</h3>
+          <p class="feature-desc">
+            Your recent searches are saved locally so you can revisit any
+            keyword or hashtag without retyping it.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       HOW IT WORKS SECTION
+       ============================================================ -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <p class="section-label">How It Works</p>
+      <h2 class="section-title">Three Steps to Viral Content</h2>
+      <p class="section-sub">No complicated setup. No learning curve. Start finding viral content in seconds.</p>
+
+      <div class="steps">
+
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3 class="step-title">Enter a Keyword or Hashtag</h3>
+          <p class="step-desc">
+            Type anything — a niche keyword like "travel photography" or
+            a hashtag like "#fitness" — into the search bar.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3 class="step-title">Review the Viral Results</h3>
+          <p class="step-desc">
+            Instantly see ranked posts with their engagement stats, viral
+            score, and the hashtags used in each post.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3 class="step-title">Create Content That Performs</h3>
+          <p class="step-desc">
+            Use the insights to craft your own posts using proven hashtags
+            and posting strategies backed by real data.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       PRICING SECTION
+       ============================================================ -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <p class="section-label">Pricing</p>
+      <h2 class="section-title">Simple, Transparent Pricing</h2>
+      <p class="section-sub">Start free. Upgrade when you're ready to scale.</p>
+
+      <div class="pricing-grid">
+
+        <!-- Free plan -->
+        <div class="pricing-card">
+          <div class="pricing-plan">Free</div>
+          <div class="pricing-price">$0 <span>/ month</span></div>
+          <p class="pricing-desc">Perfect for creators just getting started.</p>
+
+          <ul class="pricing-features">
+            <li>5 searches per day</li>
+            <li>12 results per search</li>
+            <li>Viral Score for every post</li>
+            <li>Hashtag suggestions</li>
+            <li>Search history (last 20)</li>
+            <li class="no">Unlimited searches</li>
+            <li class="no">Export results to CSV</li>
+            <li class="no">Priority support</li>
+          </ul>
+
+          <a href="register.html" class="btn btn-outline pricing-cta">Get Started Free</a>
+        </div>
+
+        <!-- Premium plan -->
+        <div class="pricing-card featured">
+          <span class="pricing-badge">Most Popular</span>
+          <div class="pricing-plan">Pro</div>
+          <div class="pricing-price">$12 <span>/ month</span></div>
+          <p class="pricing-desc">For serious creators and marketing teams.</p>
+
+          <ul class="pricing-features">
+            <li>Unlimited searches</li>
+            <li>50 results per search</li>
+            <li>Viral Score for every post</li>
+            <li>Advanced hashtag suggestions</li>
+            <li>Full search history</li>
+            <li>Export results to CSV</li>
+            <li>Trending hashtag alerts</li>
+            <li>Priority support</li>
+          </ul>
+
+          <a href="register.html?plan=premium" class="btn btn-primary pricing-cta">Upgrade to Pro</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       TESTIMONIALS SECTION
+       ============================================================ -->
+  <section class="testimonials">
+    <div class="container">
+      <p class="section-label">Testimonials</p>
+      <h2 class="section-title">Loved by Creators & Marketers</h2>
+      <p class="section-sub">Join thousands of people who use ViralGram every day.</p>
+
+      <div class="testimonials-grid">
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">
+            "ViralGram completely changed how I plan my Instagram content.
+            I went from 2K to 18K followers in three months by targeting
+            the right hashtags."
+          </p>
+          <div class="testi-author">
+            <img class="testi-avatar" src="https://picsum.photos/seed/t1/36/36" alt="Sarah">
+            <div>
+              <div class="testi-name">Sarah K.</div>
+              <div class="testi-handle">@sarahcreates · Lifestyle blogger</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">
+            "As a social media manager for 8 clients, I can't imagine my
+            workflow without this tool. The viral score feature alone
+            saves me hours of manual research every week."
+          </p>
+          <div class="testi-author">
+            <img class="testi-avatar" src="https://picsum.photos/seed/t2/36/36" alt="Marcus">
+            <div>
+              <div class="testi-name">Marcus T.</div>
+              <div class="testi-handle">@marcusdigital · SMM Agency</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">
+            "Simple UI, powerful results. I type in a hashtag, see the
+            top performers, study what they're doing, and replicate it.
+            My engagement rate tripled in 6 weeks."
+          </p>
+          <div class="testi-author">
+            <img class="testi-avatar" src="https://picsum.photos/seed/t3/36/36" alt="Priya">
+            <div>
+              <div class="testi-name">Priya M.</div>
+              <div class="testi-handle">@priyafitlife · Fitness creator</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       CTA BANNER
+       ============================================================ -->
+  <section class="cta-banner">
+    <div class="container">
+      <div class="cta-inner">
+        <h2 class="cta-title">Ready to Find Your Next Viral Post?</h2>
+        <p class="cta-sub">
+          Join 50,000+ creators using ViralGram to dominate Instagram.
+          Start free — no credit card required.
+        </p>
+        <div class="cta-btns">
+          <a href="register.html" class="btn btn-primary btn-lg">🚀 Start for Free</a>
+          <a href="login.html"    class="btn btn-outline btn-lg">Log in</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="index.html" class="logo" style="font-size:1.1rem;">
+            <div class="logo-icon">📊</div>
+            <span class="logo-text">ViralGram</span>
+          </a>
+          <p>Find viral Instagram content and hashtags instantly. Data-driven tools for creators and marketers.</p>
+        </div>
+
+        <!-- Product links -->
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+          </ul>
+        </div>
+
+        <!-- Account links -->
+        <div class="footer-col">
+          <h4>Account</h4>
+          <ul>
+            <li><a href="login.html">Log in</a></li>
+            <li><a href="register.html">Sign up</a></li>
+            <li><a href="register.html?plan=premium">Go Premium</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal (placeholder) -->
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Cookie Policy</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="footer-bottom">
+        <span>© 2026 ViralGram. All rights reserved.</span>
+        <div class="footer-social">
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="Instagram">📷</a>
+          <a href="#" title="LinkedIn">💼</a>
+          <!-- Admin link — always visible in this client-side demo -->
+          <a href="admin-login.html" title="Admin Panel" style="font-size:0.7rem;padding:0 8px;border-radius:6px;opacity:0.5;" id="adminFooterLink">🛡️ Admin</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ============================================================
+       LANDING PAGE SCRIPTS
+       ============================================================ -->
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+
+  <!-- ============================================================
+       SITE CONFIG LOADER
+       Reads SITE_CONFIG from localStorage (written by editor.js)
+       and applies all customisations to the live page.
+       Also listens for postMessage from the editor iframe parent.
+       ============================================================ -->
+  <script>
+  (function applySiteConfig() {
+    var SITE_CONFIG_KEY = 'SITE_CONFIG';
+
+    /* ── Helpers ── */
+    function q(sel)  { return document.querySelector(sel); }
+    function qa(sel) { return document.querySelectorAll(sel); }
+    function eh(s)   { return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function ea(s)   { return String(s??'').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+
+    function applyConfig(cfg) {
+      if (!cfg) return;
+
+      /* ── Navbar ── */
+      if (cfg.navbar) {
+        var n = cfg.navbar;
+        qa('.logo-icon').forEach(function(el){ el.textContent = n.logoEmoji || el.textContent; });
+        qa('.logo-text').forEach(function(el){ el.textContent = n.logoText  || el.textContent; });
+
+        var navList = q('.nav-links');
+        if (navList && n.links && n.links.length) {
+          navList.innerHTML = n.links.map(function(l){
+            return '<li><a href="'+ea(l.href)+'">'+eh(l.text)+'</a></li>';
+          }).join('');
+        }
+
+        var ctaBtn = q('#navCta .btn-primary');
+        if (ctaBtn) { ctaBtn.textContent = n.ctaText || ctaBtn.textContent; ctaBtn.href = n.ctaHref || ctaBtn.href; }
+
+        var navbar = q('#navbar');
+        if (navbar && typeof n.sticky !== 'undefined') {
+          navbar.style.position = n.sticky ? 'fixed' : 'relative';
+        }
+      }
+
+      /* ── Hero ── */
+      if (cfg.hero) {
+        var h = cfg.hero;
+        var badge = q('.hero-badge');
+        if (badge && h.badge) {
+          var dot = badge.querySelector('.hero-badge-dot');
+          badge.textContent = h.badge;
+          if (dot) badge.prepend(dot);
+        }
+
+        var title = q('.hero-title');
+        if (title && h.heading) {
+          var raw  = h.heading.replace(/\\n/g,'\n');
+          var gw   = h.headingGradientWord ? h.headingGradientWord.trim() : '';
+          var html = eh(raw).replace(/\n/g,'<br>');
+          if (gw) html = html.replace(eh(gw),'<span class="gradient-text">'+eh(gw)+'</span>');
+          title.innerHTML = html;
+        }
+
+        var sub = q('.hero-sub');
+        if (sub && h.subheading) sub.textContent = h.subheading;
+
+        var primaryBtn = q('.hero-cta .btn-primary');
+        if (primaryBtn) { if (h.primaryBtnText) primaryBtn.textContent = h.primaryBtnText; if (h.primaryBtnHref) primaryBtn.href = h.primaryBtnHref; }
+
+        var secondaryBtn = q('.hero-cta .btn-outline');
+        if (secondaryBtn) { if (h.secondaryBtnText) secondaryBtn.textContent = h.secondaryBtnText; if (h.secondaryBtnHref) secondaryBtn.href = h.secondaryBtnHref; }
+
+        if (h.gradFrom) { var o1 = q('.orb-1'); if (o1) o1.style.background = h.gradFrom; }
+        if (h.gradTo)   { var o2 = q('.orb-2'); if (o2) o2.style.background = h.gradTo;   }
+
+        var stats = q('.hero-stats');
+        if (stats && h.stats) {
+          var divs = stats.querySelectorAll(':scope > div');
+          h.stats.forEach(function(s,i){
+            if (divs[i]) {
+              var num = divs[i].querySelector('.hero-stat-num');
+              var lbl = divs[i].querySelector('.hero-stat-lbl');
+              if (num && s.num) num.textContent = s.num;
+              if (lbl && s.label) lbl.textContent = s.label;
+            }
+          });
+        }
+      }
+
+      /* ── Features ── */
+      if (cfg.features) {
+        var ft = cfg.features;
+        var ftTitle = q('#features .section-title');
+        if (ftTitle && ft.heading) ftTitle.textContent = ft.heading;
+        var ftSub = q('#features .section-sub');
+        if (ftSub && ft.subheading) ftSub.textContent = ft.subheading;
+
+        var grid = q('.features-grid');
+        if (grid && ft.cards && ft.cards.length) {
+          grid.innerHTML = ft.cards.map(function(c){
+            return '<div class="feature-card"><div class="feature-icon">'+eh(c.emoji)+'</div><h3 class="feature-title">'+eh(c.title)+'</h3><p class="feature-desc">'+eh(c.desc)+'</p></div>';
+          }).join('');
+        }
+      }
+
+      /* ── Pricing ── */
+      if (cfg.pricing) {
+        var pr = cfg.pricing;
+        var prTitle = q('#pricing .section-title');
+        if (prTitle && pr.heading) prTitle.textContent = pr.heading;
+        var prSub = q('#pricing .section-sub');
+        if (prSub && pr.subheading) prSub.textContent = pr.subheading;
+
+        var pGrid = q('.pricing-grid');
+        if (pGrid && pr.plans && pr.plans.length) {
+          pGrid.innerHTML = pr.plans.map(function(p){
+            return '<div class="pricing-card'+(p.highlighted?' featured':'')+'">'+
+              (p.showBadge&&p.badgeText?'<span class="pricing-badge">'+eh(p.badgeText)+'</span>':'')+
+              '<div class="pricing-plan">'+eh(p.name)+'</div>'+
+              '<div class="pricing-price">'+eh(p.currency)+eh(p.price)+' <span>/ '+eh(p.billingPeriod)+'</span></div>'+
+              (p.trialDays>0?'<p style="font-size:0.8rem;color:var(--green);margin-bottom:8px;">'+p.trialDays+'-day free trial</p>':'')+
+              '<p class="pricing-desc"></p>'+
+              '<ul class="pricing-features">'+p.features.map(function(f){return '<li'+(f.included?'':' class="no"')+'>'+eh(f.text)+'</li>';}).join('')+'</ul>'+
+              '<a href="'+ea(p.ctaHref)+'" class="btn '+(p.highlighted?'btn-primary':'btn-outline')+' pricing-cta">'+eh(p.ctaText)+'</a>'+
+              '</div>';
+          }).join('');
+        }
+      }
+
+      /* ── Footer ── */
+      if (cfg.footer) {
+        var fo = cfg.footer;
+        var foInner = q('.footer-inner');
+        if (foInner) {
+          foInner.innerHTML = '<div class="footer-brand"><a href="index.html" class="logo" style="font-size:1.1rem;"><div class="logo-icon">'+eh(fo.logoEmoji)+'</div><span class="logo-text">'+eh(fo.logoText)+'</span></a><p>'+eh(fo.tagline)+'</p></div>'+
+            (fo.columns||[]).map(function(col){
+              return '<div class="footer-col"><h4>'+eh(col.heading)+'</h4><ul>'+
+                (col.links||[]).map(function(l){ return '<li><a href="'+ea(l.href)+'">'+eh(l.text)+'</a></li>'; }).join('')+
+                '</ul></div>';
+            }).join('');
+        }
+
+        var copyright = q('.footer-bottom span');
+        if (copyright && fo.copyright) copyright.textContent = fo.copyright;
+
+        var social = q('.footer-social');
+        if (social && fo.socials) {
+          var sHtml = Object.entries(fo.socials)
+            .filter(function(e){ return e[1].enabled; })
+            .map(function(e){ return '<a href="'+ea(e[1].href)+'" title="'+eh(e[1].label)+'">'+eh(e[1].emoji)+'</a>'; })
+            .join('');
+          social.innerHTML = sHtml + '<a href="admin-login.html" title="Admin Panel" style="font-size:0.7rem;padding:0 8px;border-radius:6px;opacity:0.5;" id="adminFooterLink">🛡️ Admin</a>';
+        }
+      }
+
+      /* ── Theme ── */
+      if (cfg.theme) {
+        var t = cfg.theme;
+        var tag = document.getElementById('vg-site-config-theme');
+        if (!tag) { tag = document.createElement('style'); tag.id = 'vg-site-config-theme'; document.head.appendChild(tag); }
+        function pa(hex, a) {
+          var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex);
+          return m ? 'rgba('+parseInt(m[1],16)+','+parseInt(m[2],16)+','+parseInt(m[3],16)+','+a+')' : hex;
+        }
+        tag.textContent = ':root{--purple:'+t.primaryColor+';--purple-lt:'+t.primaryColor+';--pink:'+t.accentColor+';--pink-lt:'+t.accentColor+';--bg-root:'+t.bgColor+';--bg-card:'+t.cardColor+';--txt-1:'+t.textColor+';--border:'+pa(t.borderColor,0.5)+';--border-2:'+pa(t.primaryColor,0.3)+';--grad:linear-gradient(135deg,'+t.primaryColor+' 0%,'+t.accentColor+' 100%);--grad-soft:linear-gradient(135deg,'+pa(t.primaryColor,0.15)+' 0%,'+pa(t.accentColor,0.15)+' 100%);--grad-text:linear-gradient(135deg,'+t.primaryColor+' 0%,'+t.accentColor+' 100%);--radius:'+t.buttonRadius+'px;--radius-lg:'+(Math.round(t.buttonRadius*1.66))+'px;--radius-xl:'+(Math.round(t.buttonRadius*2.33))+'px;}html{font-size:'+t.fontSize+'px;}body{background:'+t.bgColor+';color:'+t.textColor+';}';
+      }
+    }
+
+    /* ── Load stored config and apply ── */
+    document.addEventListener('DOMContentLoaded', function() {
+      try {
+        var raw = localStorage.getItem(SITE_CONFIG_KEY);
+        if (raw) applyConfig(JSON.parse(raw));
+      } catch(e) { /* ignore if config is invalid */ }
+    });
+
+    /* ── Listen for live updates from the editor iframe parent ── */
+    window.addEventListener('message', function(ev) {
+      if (ev.data && ev.data.type === 'VG_APPLY_CONFIG') {
+        try { applyConfig(ev.data.config); } catch(e) {}
+      }
+    });
+  })();
+  </script>
+
+  <script>
+    /* ----- Navbar scroll effect ----- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 20);
+    }, { passive: true });
+
+    /* ----- Mobile hamburger toggle ----- */
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.querySelector('.nav-links');
+    hamburger?.addEventListener('click', () => {
+      navLinks?.classList.toggle('nav-open');
+    });
+
+    /* ----- Show profile dropdown when logged in ----- */
+    (function () {
+      if (typeof isLoggedIn !== 'function') return;
+      if (!isLoggedIn()) return;
+
+      const user = getCurrentUser();
+      if (!user) return;
+
+      // Swap auth buttons for profile dropdown
+      document.getElementById('navCta').style.display = 'none';
+      document.getElementById('navProfileDropdown').style.display = 'flex';
+
+      document.getElementById('dropdownInitial').textContent     = user.name.charAt(0).toUpperCase();
+      document.getElementById('dropdownTriggerName').textContent  = user.name.split(' ')[0];
+      document.getElementById('dropdownUserName').textContent     = user.name;
+      document.getElementById('dropdownUserEmail').textContent    = user.email;
+
+      const trigger = document.getElementById('navDropdownTrigger');
+      const menu    = document.getElementById('navDropdownMenu');
+      trigger.addEventListener('click', e => {
+        e.stopPropagation();
+        const open = menu.classList.toggle('open');
+        trigger.classList.toggle('open', open);
+      });
+      document.addEventListener('click', () => {
+        menu.classList.remove('open');
+        trigger.classList.remove('open');
+      });
+      document.getElementById('dropdownLogout')?.addEventListener('click', logoutUser);
+    })();
+
+    /* ----- Highlight admin footer link for logged-in admins ----- */
+    (function () {
+      if (typeof isAdminLoggedIn === 'function' && isAdminLoggedIn()) {
+        const lnk = document.getElementById('adminFooterLink');
+        if (lnk) { lnk.style.opacity = '1'; lnk.style.color = 'var(--purple-lt)'; }
+      }
+    })();
+
+    /* ----- Smooth scroll for anchor links ----- */
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+  </script>
+
+</body>
+</html>

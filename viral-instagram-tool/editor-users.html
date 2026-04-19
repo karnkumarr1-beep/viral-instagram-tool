@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor Users — ViralGram</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="admin-panel.css" />
+  <link rel="stylesheet" href="editor-users.css" />
+</head>
+
+<body class="admin-body">
+
+  <!-- ============================================================
+       ADMIN TOPBAR (reuses admin-panel styles)
+       ============================================================ -->
+  <header class="admin-topbar">
+    <button class="admin-sidebar-toggle" id="adminSidebarToggle">☰</button>
+
+    <a href="editor.html" class="admin-topbar-logo">
+      <div class="admin-icon">🎨</div>
+      <span class="logo-text">Site Editor</span>
+    </a>
+
+    <span class="admin-badge-pill">Editor Users</span>
+
+    <div class="admin-topbar-right">
+      <a href="editor.html" style="font-size:0.8rem;color:var(--txt-2);text-decoration:none;">← Back to Editor</a>
+      <a href="admin-dashboard.html" style="font-size:0.8rem;color:var(--txt-2);text-decoration:none;">Admin Panel</a>
+      <button class="admin-logout-btn" id="adminLogoutBtn">↩ Logout</button>
+    </div>
+  </header>
+
+  <div class="admin-wrapper">
+
+    <!-- ============================================================
+         SIDEBAR
+         ============================================================ -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-section-title">Editor</div>
+      <nav class="admin-nav">
+        <a href="editor.html" class="admin-nav-item">
+          <span class="nav-icon">🎨</span> Site Editor
+        </a>
+        <a href="editor-users.html" class="admin-nav-item active" data-page="editor-users.html">
+          <span class="nav-icon">👥</span> Editor Users
+        </a>
+      </nav>
+
+      <div class="admin-sidebar-divider"></div>
+      <div class="admin-sidebar-section-title">Admin</div>
+      <nav class="admin-nav">
+        <a href="admin-dashboard.html" class="admin-nav-item"><span class="nav-icon">📊</span> Overview</a>
+        <a href="admin-users.html"     class="admin-nav-item"><span class="nav-icon">👥</span> Users</a>
+        <a href="admin-settings.html"  class="admin-nav-item"><span class="nav-icon">⚙️</span> Settings</a>
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="index.html">← Back to Site</a>
+      </div>
+    </aside>
+
+    <!-- ============================================================
+         MAIN CONTENT
+         ============================================================ -->
+    <main class="admin-content">
+
+      <div class="admin-page-header">
+        <div>
+          <h1>Editor Users</h1>
+          <p>Manage who has access to the Site Editor. Admins have full access; Editors can only edit content.</p>
+        </div>
+        <button class="btn btn-primary btn-sm" id="openAddUserModal">+ Add Editor User</button>
+      </div>
+
+      <!-- Search bar -->
+      <div class="eu-search-bar">
+        <span>🔍</span>
+        <input type="text" id="euSearchInput" placeholder="Search by name, email, or role…">
+      </div>
+
+      <!-- Users table card -->
+      <div class="admin-table-card">
+        <div class="admin-table-header">
+          <h2>Editor Access List</h2>
+          <span id="euUserCount" style="font-size:0.8rem;color:var(--txt-3);">0 users</span>
+        </div>
+        <div class="admin-table-wrapper">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Added</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="euTableBody">
+              <tr><td colspan="6" class="table-empty"><span>⏳</span>Loading…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Role info cards -->
+      <div class="eu-role-info">
+        <div class="eu-role-card">
+          <div class="eu-role-icon">👑</div>
+          <div>
+            <div class="eu-role-name">Admin</div>
+            <div class="eu-role-desc">Full access to all sections of the Site Editor, including theme, pricing, footer, and admin panel labels.</div>
+          </div>
+        </div>
+        <div class="eu-role-card">
+          <div class="eu-role-icon">✏️</div>
+          <div>
+            <div class="eu-role-name">Editor</div>
+            <div class="eu-role-desc">Content-only access. Can edit navbar, hero, features, and pricing text — cannot change theme, footer, or admin labels.</div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- /admin-wrapper -->
+
+
+  <!-- ============================================================
+       ADD / EDIT USER MODAL
+       ============================================================ -->
+  <div class="eu-modal-overlay" id="euModal" style="display:none;">
+    <div class="eu-modal">
+      <div class="eu-modal-header">
+        <h2 id="euModalTitle">Add Editor User</h2>
+        <button class="eu-modal-close" id="euModalClose">✕</button>
+      </div>
+      <form class="eu-modal-form" id="euUserForm">
+        <input type="hidden" id="euUserId">
+
+        <div class="admin-input-group">
+          <label class="admin-input-label">Full Name</label>
+          <input type="text" class="admin-input" id="euName" placeholder="Jane Smith" required>
+        </div>
+
+        <div class="admin-input-group">
+          <label class="admin-input-label">Email Address</label>
+          <input type="email" class="admin-input" id="euEmail" placeholder="jane@example.com" required>
+        </div>
+
+        <div class="admin-input-group">
+          <label class="admin-input-label">Role</label>
+          <select class="admin-input" id="euRole">
+            <option value="Editor">✏️ Editor (content only)</option>
+            <option value="Admin">👑 Admin (full access)</option>
+          </select>
+        </div>
+
+        <div class="admin-input-group">
+          <label class="admin-input-label">Status</label>
+          <select class="admin-input" id="euStatus">
+            <option value="active">✅ Active</option>
+            <option value="inactive">🚫 Inactive</option>
+          </select>
+        </div>
+
+        <div id="euFormError" class="eu-form-error" style="display:none;"></div>
+
+        <div class="eu-modal-footer">
+          <button type="button" class="btn btn-outline btn-sm" id="euCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="euSubmitBtn">Add User</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ============================================================
+       TOAST
+       ============================================================ -->
+  <div id="adminToast" class="admin-toast"></div>
+
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="admin-panel.js"></script>
+  <script src="editor-users.js"></script>
+
+</body>
+</html>

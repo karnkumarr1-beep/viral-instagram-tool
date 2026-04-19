@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — ViralGram</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="user-panel.css" />
+</head>
+
+<body class="panel-body">
+
+  <!-- ============================================================
+       TOP BAR
+       ============================================================ -->
+  <header class="panel-topbar">
+    <button class="panel-sidebar-toggle" id="panelSidebarToggle">☰</button>
+
+    <a href="index.html" class="panel-logo">
+      <div class="logo-icon">📊</div>
+      <span class="logo-text">ViralGram</span>
+    </a>
+
+    <span class="topbar-page-title">/ My Profile</span>
+
+    <div class="topbar-right-actions">
+      <span id="topbarPlanBadge" class="plan-badge free">Free</span>
+
+      <!-- Profile dropdown (shared component) -->
+      <div class="nav-dropdown-wrap">
+        <button class="nav-dropdown-trigger" id="navDropdownTrigger">
+          <div class="avatar-sm" id="dropdownInitial">U</div>
+          <span class="trigger-name" id="dropdownTriggerName">User</span>
+          <span class="trigger-caret">▾</span>
+        </button>
+        <div class="nav-dropdown-menu" id="navDropdownMenu">
+          <div class="dropdown-user-header">
+            <div class="dropdown-user-name"  id="dropdownUserName">—</div>
+            <div class="dropdown-user-email" id="dropdownUserEmail">—</div>
+          </div>
+          <a href="user-dashboard.html" class="dropdown-item"><span class="item-icon">📊</span> Dashboard</a>
+          <a href="profile.html"        class="dropdown-item"><span class="item-icon">👤</span> My Profile</a>
+          <a href="settings.html"       class="dropdown-item"><span class="item-icon">⚙️</span> Settings</a>
+          <a href="upgrade.html"        class="dropdown-item"><span class="item-icon">⭐</span> Upgrade Plan</a>
+          <div class="dropdown-divider"></div>
+          <a href="dashboard.html"      class="dropdown-item"><span class="item-icon">🔍</span> Search Tool</a>
+          <div class="dropdown-divider"></div>
+          <button class="dropdown-item logout" id="dropdownLogout"><span class="item-icon">↩</span> Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="panel-wrapper">
+
+    <!-- ============================================================
+         LEFT SIDEBAR
+         ============================================================ -->
+    <aside class="panel-sidebar" id="panelSidebar">
+      <div class="sidebar-user-info">
+        <div class="sidebar-avatar" id="sidebarInitial">U</div>
+        <div class="sidebar-name"  id="sidebarName">Loading…</div>
+        <div class="sidebar-email" id="sidebarEmail">—</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="user-dashboard.html" class="sidebar-nav-item" data-page="user-dashboard.html">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+        <a href="profile.html"        class="sidebar-nav-item" data-page="profile.html">
+          <span class="nav-icon">👤</span> My Profile
+        </a>
+        <a href="settings.html"       class="sidebar-nav-item" data-page="settings.html">
+          <span class="nav-icon">⚙️</span> Settings
+        </a>
+        <a href="upgrade.html"        class="sidebar-nav-item" data-page="upgrade.html">
+          <span class="nav-icon">⭐</span> Upgrade Plan
+        </a>
+
+        <div class="sidebar-divider"></div>
+
+        <a href="dashboard.html"      class="sidebar-nav-item" data-page="dashboard.html">
+          <span class="nav-icon">🔍</span> Search Tool
+        </a>
+      </nav>
+
+      <div class="sidebar-upgrade-box" id="sidebarUpgradeBox">
+        <strong>⭐ Go Pro</strong>
+        Unlimited searches + more.<br>
+        <a href="upgrade.html">Upgrade →</a>
+      </div>
+
+      <div class="sidebar-logout">
+        <button id="panelLogoutBtn">↩ Log Out</button>
+      </div>
+    </aside>
+
+    <!-- ============================================================
+         MAIN CONTENT
+         ============================================================ -->
+    <main class="panel-content">
+
+      <div class="page-header">
+        <h1>My Profile</h1>
+        <p>View your account details and usage statistics</p>
+      </div>
+
+      <!-- Profile hero card -->
+      <div class="profile-hero">
+        <div class="profile-avatar-lg" id="profileInitial">U</div>
+        <div class="profile-details">
+          <div class="profile-name"  id="profileName">Loading…</div>
+          <div class="profile-email" id="profileEmail">—</div>
+          <div class="profile-badges">
+            <span id="profilePlanBadge" class="profile-badge plan-free">Free Plan</span>
+            <span class="profile-badge joined">Joined: <span id="profileJoinDate">—</span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Usage stats row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card-icon">🔍</div>
+          <div class="stat-card-info">
+            <div class="stat-card-value" id="profileTotalSearches">0</div>
+            <div class="stat-card-label">Total Searches</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">📅</div>
+          <div class="stat-card-info">
+            <div class="stat-card-value" id="profileTodaySearches">0</div>
+            <div class="stat-card-label">Searches Today</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon">🏷️</div>
+          <div class="stat-card-info">
+            <div class="stat-card-value" id="profileSavedHashtags">0</div>
+            <div class="stat-card-label">Saved Hashtags</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Account details panel -->
+      <div class="panel-card">
+        <div class="panel-card-header">
+          <h2>Account Details</h2>
+          <a href="settings.html" class="card-action">Edit →</a>
+        </div>
+        <div class="panel-card-body">
+          <div class="profile-info-row">
+            <span class="profile-info-label">Full Name</span>
+            <span class="profile-info-value" id="infoName">—</span>
+          </div>
+          <div class="profile-info-row">
+            <span class="profile-info-label">Email Address</span>
+            <span class="profile-info-value" id="infoEmail">—</span>
+          </div>
+          <div class="profile-info-row">
+            <span class="profile-info-label">Current Plan</span>
+            <span class="profile-info-value" id="infoPlan">—</span>
+          </div>
+          <div class="profile-info-row">
+            <span class="profile-info-label">Member Since</span>
+            <span class="profile-info-value" id="infoJoin">—</span>
+          </div>
+          <div class="profile-info-row">
+            <span class="profile-info-label">Total Searches Done</span>
+            <span class="profile-info-value" id="infoSearches">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div class="panel-card">
+        <div class="panel-card-header"><h2>Quick Actions</h2></div>
+        <div class="panel-card-body" style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="dashboard.html" class="btn btn-primary btn-sm">🔍 New Search</a>
+          <a href="settings.html"  class="btn btn-outline btn-sm">⚙️ Edit Profile</a>
+          <a href="upgrade.html"   class="btn btn-outline btn-sm">⭐ Upgrade Plan</a>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="user-panel.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', initProfilePage);</script>
+</body>
+</html>

@@ -1,0 +1,245 @@
+/* ============================================================
+   editor-users.css — Editor Users Management Page Styles
+   Extends admin-panel.css. Dark purple-pink theme.
+   ============================================================ */
+
+
+/* ============================================================
+   SECTION 1 — SEARCH BAR
+   ============================================================ */
+.eu-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  margin-bottom: 16px;
+}
+.eu-search-bar input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--txt-1);
+  font-size: 0.88rem;
+  font-family: inherit;
+}
+.eu-search-bar input::placeholder { color: var(--txt-3); }
+
+
+/* ============================================================
+   SECTION 2 — ROLE BADGE PILLS
+   ============================================================ */
+.eu-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.eu-role-pill.admin {
+  background: rgba(124,58,237,0.12);
+  color: var(--purple-lt);
+  border: 1px solid rgba(124,58,237,0.25);
+}
+
+.eu-role-pill.editor {
+  background: rgba(236,72,153,0.1);
+  color: var(--pink-lt);
+  border: 1px solid rgba(236,72,153,0.2);
+}
+
+
+/* ============================================================
+   SECTION 3 — ACTION BUTTONS (table column)
+   ============================================================ */
+.eu-action-group {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: nowrap;
+}
+
+/* Edit button */
+.eu-btn-edit {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  background: rgba(124,58,237,0.1);
+  color: var(--purple-lt);
+  transition: background 0.15s;
+}
+.eu-btn-edit:hover { background: rgba(124,58,237,0.2); }
+
+/* Toggle active/inactive */
+.eu-btn-toggle {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  transition: background 0.15s;
+}
+.eu-btn-toggle.deactivate {
+  background: rgba(245,158,11,0.1);
+  color: #fcd34d;
+}
+.eu-btn-toggle.deactivate:hover { background: rgba(245,158,11,0.2); }
+.eu-btn-toggle.activate {
+  background: rgba(16,185,129,0.1);
+  color: #6ee7b7;
+}
+.eu-btn-toggle.activate:hover { background: rgba(16,185,129,0.2); }
+
+/* Delete button */
+.eu-btn-delete {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+  background: rgba(239,68,68,0.08);
+  color: #fca5a5;
+  transition: background 0.15s;
+}
+.eu-btn-delete:hover { background: rgba(239,68,68,0.18); }
+
+
+/* ============================================================
+   SECTION 4 — ADD/EDIT USER MODAL
+   ============================================================ */
+.eu-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(6px);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.eu-modal {
+  background: var(--bg-card);
+  border: 1px solid rgba(124,58,237,0.3);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.5), 0 0 60px rgba(124,58,237,0.15);
+  animation: slideUp 0.25s var(--ease) both;
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.eu-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.eu-modal-header h2 { font-size: 1rem; font-weight: 700; }
+
+.eu-modal-close {
+  width: 28px; height: 28px;
+  border-radius: 7px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  color: var(--txt-2);
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: grid; place-items: center;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.eu-modal-close:hover { background: rgba(239,68,68,0.1); color: #fca5a5; }
+
+.eu-modal-form {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Error message inside form */
+.eu-form-error {
+  padding: 9px 12px;
+  background: rgba(239,68,68,0.08);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 0.82rem;
+}
+
+.eu-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+
+/* ============================================================
+   SECTION 5 — ROLE INFO CARDS (below table)
+   ============================================================ */
+.eu-role-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.eu-role-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  transition: border-color 0.2s;
+}
+.eu-role-card:hover { border-color: rgba(124,58,237,0.25); }
+
+.eu-role-icon {
+  font-size: 1.4rem;
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: var(--grad);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+}
+
+.eu-role-name { font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+.eu-role-desc { font-size: 0.8rem; color: var(--txt-2); line-height: 1.5; }
+
+
+/* ============================================================
+   SECTION 6 — RESPONSIVE
+   ============================================================ */
+@media (max-width: 700px) {
+  .eu-role-info { grid-template-columns: 1fr; }
+}
